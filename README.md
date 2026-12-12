@@ -1,4 +1,3 @@
-
 <p align="center">
     <picture>
         <source
@@ -6,148 +5,157 @@
             srcset="./.github/assets/kathy-professional-avatar-logo-dark.png">
         <img
             src="./.github/assets/kathy-professional-avatar-logo.png"
-            alt="Kathy - Your Intelligent Data Analytics Assistant"
+            alt="Kathy"
             width="400">
     </picture>
 </p>
 
-<h3 align="center">
-  <i>Ask better questions. Discover deeper insights. 📊</i>
-</h3>
+<h1 align="center">Kathy · Enterprise Business Intelligence Agent</h1>
+
+<p align="center"><strong>Install once. Grow with your business.</strong></p>
 
 <p align="center">
-  Your intelligent data analytics companion.
-  <br>
-  From enterprise databases to actionable insights, explore your data through natural language.
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square" alt="Development Status">
+  <img src="https://img.shields.io/badge/Python-3.13%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white" alt="LangChain">
+  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langgraph&logoColor=white" alt="LangGraph">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/uv-DE5FE9?style=flat-square&logo=uv&logoColor=white" alt="uv">
 </p>
-
----
-
-## About Kathy
-
-**Kathy** is an intelligent, database-agnostic data analytics assistant designed to make enterprise data more accessible through natural language.
-
-It enables users to interact with enterprise databases using business-oriented questions rather than requiring direct knowledge of SQL, database schemas, or query construction.
-
-By combining natural language understanding, SQL generation, query execution, and result interpretation, Kathy aims to bridge the gap between enterprise data infrastructure and business decision-making.
-
-Whether it is understanding operational performance, exploring business trends, investigating anomalies, or retrieving specific metrics, Kathy provides an intuitive interface for querying and understanding enterprise data.
-
-The underlying objective is straightforward: make enterprise analytics more accessible, reduce dependency on manual query development, and enable decision-makers to derive insights from their existing data infrastructure.
-
-## Development Status
-
-> **🚧 Kathy is currently in the Proof of Concept (POC) stage.**
->
-> The project is under active development, with its initial focus on establishing a database-agnostic architecture capable of connecting to enterprise databases and answering analytical questions through dynamically generated SQL.
->
-> Current development efforts are focused on natural language understanding, database schema comprehension, SQL generation, query execution, and analytical result interpretation.
->
-> The POC is intended to validate the feasibility of conversational analytics across different enterprise database environments.
->
-> **The objective is to evolve Kathy into a scalable, enterprise-ready analytics solution.**
-
-## What Kathy Can Do
-
-Kathy is being developed around the following core capabilities:
-
-| Capability | Description |
-|---|---|
-| **Natural Language Analytics** | Understand business questions expressed in everyday language and translate them into database queries |
-| **Database Connectivity** | Connect to enterprise databases through a configurable, database-agnostic integration layer |
-| **Intelligent SQL Generation** | Generate SQL queries dynamically based on user questions and the underlying database schema |
-| **Schema Comprehension** | Understand database structures, table relationships, columns, and relevant metadata to construct contextually appropriate queries |
-| **SQL Execution** | Execute generated queries against the connected database to retrieve relevant information |
-| **Result Interpretation** | Comprehend query results and translate structured data into understandable analytical responses |
-| **Business Intelligence** | Support exploration of operational metrics, business trends, and organizational data |
-| **Conversational Interaction** | Allow users to ask follow-up questions and progressively explore analytical topics |
-
-## How Kathy Works
-
-Kathy follows a natural-language-to-analytics workflow that connects business questions with enterprise data.
-
-The intended interaction model consists of the following stages:
-
-1. **Question Understanding** — Interprets the user's question and identifies the underlying analytical requirement.
-2. **Database Context Retrieval** — Uses the connected database's schema and metadata to understand the available data structures.
-3. **SQL Generation** — Constructs a SQL query aligned with the user's analytical intent and the database dialect.
-4. **Query Execution** — Executes the generated query against the connected enterprise database.
-5. **Result Comprehension** — Processes the returned data and interprets the results in the context of the original question.
-6. **Insight Delivery** — Presents the findings in clear, business-oriented language.
-
-The objective is to make the complexity of database interaction largely transparent to the end user.
-
-## Designed for Enterprise Decision-Making
-
-Kathy is envisioned as an analytics interface that can serve different levels of an organization without requiring every user to possess technical database expertise.
-
-| Audience | Potential Applications |
-|---|---|
-| **C-Suite & Executive Leadership** | Access organizational KPIs, monitor business performance, and explore high-level operational trends |
-| **Business Managers** | Investigate departmental metrics, identify performance patterns, and retrieve business-specific information |
-| **Operations & Functional Heads** | Explore operational data, monitor processes, and investigate deviations from expected performance |
-| **Data & Analytics Teams** | Accelerate SQL-based data exploration and reduce repetitive query development |
-| **Technical Teams** | Interact with database structures and retrieve information through natural-language interfaces |
-
-## Beyond Traditional Business Intelligence
-
-Traditional enterprise analytics often requires users to navigate dashboards, understand predefined reports, or depend on technical teams to retrieve information through manually constructed queries.
-
-Kathy explores an alternative interaction model: **ask a question, retrieve the relevant data, and understand the answer.**
-
-Its key differentiators include:
-
-- **Natural Language Interface** — Reduces the technical barrier between business users and enterprise databases.
-- **Dynamic Query Generation** — Generates SQL based on the analytical requirement rather than relying exclusively on predefined reports or queries.
-- **Database-Agnostic Design** — Aims to support different enterprise database environments through configurable connectivity and database-specific query handling.
-- **Context-Aware Analytics** — Uses database schema information to construct queries that are relevant to the available data.
-- **Interpretable Results** — Converts query outputs into meaningful explanations rather than returning raw database records alone.
-- **Extensible Architecture** — Provides a foundation for expanding analytical capabilities and integrating additional enterprise data sources.
-
-## Enterprise Vision
-
-Enterprise organizations generate substantial volumes of data across business applications, operational systems, and transactional databases.
-
-However, access to this information is frequently constrained by technical dependencies, fragmented reporting workflows, and the complexity of interacting directly with underlying data systems.
-
-Kathy is built around the vision of making enterprise data more accessible through intelligent, conversational analytics.
-
-The long-term direction is to move beyond conventional query interfaces and enable business stakeholders to explore organizational data independently, ask increasingly complex analytical questions, and obtain insights through a unified conversational experience.
-
-The broader vision includes:
-
-- Supporting multiple enterprise database technologies.
-- Improving SQL generation accuracy and contextual comprehension.
-- Enabling more sophisticated analytical reasoning and multi-step queries.
-- Supporting conversational exploration and follow-up analysis.
-- Incorporating enterprise-grade access controls, governance, and auditing.
-- Exploring richer analytical outputs, including summaries, comparisons, and visualizations.
-
-These capabilities represent the intended direction of the project and are not necessarily part of the current POC.
 
 <p align="center">
-  <strong>Making enterprise data accessible. Turning questions into insights.</strong>
+  <img src="https://img.shields.io/badge/Agentic%20AI-111E2C?style=flat-square" alt="Agentic AI">
+  <img src="https://img.shields.io/badge/Multi--Agent%20System-126A66?style=flat-square" alt="Multi-Agent System">
+  <img src="https://img.shields.io/badge/Business%20Intelligence-111E2C?style=flat-square" alt="Business Intelligence">
+  <img src="https://img.shields.io/badge/RAG-126A66?style=flat-square" alt="Retrieval-Augmented Generation">
+  <img src="https://img.shields.io/badge/Text--to--SQL-111E2C?style=flat-square" alt="Text-to-SQL">
+  <img src="https://img.shields.io/badge/MCP-126A66?style=flat-square" alt="Model Context Protocol">
+  <img src="https://img.shields.io/github/license/tsen09/intelligent-data-analytics-assistant?style=flat-square&color=126A66" alt="License">
 </p>
 
+<p align="center">
+  <a href="#how-kathy-works">How it works</a> ·
+  <a href="#specialist-agents">Agents</a> ·
+  <a href="#knowledge-and-memory">Memory</a> ·
+  <a href="#use-cases">Use cases</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#setup-and-usage">Setup</a>
+</p>
+
+**Kathy** is an open-source AI agent for enterprise business intelligence. It combines operational data with company reports, project documentation, and management commentary to help leaders understand what changed, check the evidence, and decide where to investigate.
+
+Ask Kathy for a one-time analysis or schedule a recurring brief. Kathy coordinates specialist agents, runs the work in the background, and returns a report with charts, source references, and open questions. A follow-up can take the analysis further or turn the findings into a draft memo or directive.
+
+> **Development status** — Kathy is under active development. This README describes the target architecture and planned workflows. The [roadmap](#roadmap) outlines the delivery phases.
+
+## How Kathy works
+
+| Trigger | Example | Deliverable |
+| --- | --- | --- |
+| **On demand** | “Which product lines contributed most to the margin decline?” | A breakdown by product with the assumptions behind each calculation |
+| **Scheduled** | “Prepare the lending review before each quarterly risk meeting.” | A recurring brief based on the latest approved data and commentary |
+| **Threshold or anomaly** | “Flag any region where the claims backlog exceeds our service target.” | An alert with the affected region, comparison period, and supporting evidence |
+
+**Kathy is the lead agent.** It clarifies the question, identifies the audience and reporting period, selects the tools and specialists needed, and assembles the final response. A policy lookup may require only document retrieval. A portfolio review may also require database queries, variance analysis, and a report.
+
+**The execution harness manages the work.** It schedules tasks, enforces permissions, and saves checkpoints so jobs can continue after the user leaves chat. Users can check progress, respond to clarification requests, and return to the completed report. Follow-up requests can reuse the original scope and produce a linked revision.
+
+```mermaid
+flowchart TD
+    A["Chat request"] --> D["Kathy · Lead agent"]
+    B["Reporting schedule"] --> D
+    C["Monitoring event"] --> D
+    D --> E["Execution harness"]
+    E --> F["Data and analytics agents"]
+    E --> G["Document and evidence agents"]
+    F --> H["Reconciled findings and sources"]
+    G --> H
+    H --> I["Report and correspondence agents"]
+    I --> J["Stakeholder brief or draft for review"]
+```
+
+### Specialist agents
+
+| Agent | Responsibility |
+| --- | --- |
+| **Database understanding** | Identify approved schemas, what each row represents, valid joins, data freshness, and lineage. |
+| **Text-to-SQL** | Translate business questions into dialect-specific queries using approved metrics and schema mappings. The harness validates queries before read-only execution. |
+| **Analytics** | Calculate trends, segment contributions, and variances against prior periods or plans using reproducible calculations. |
+| **Document ingestion** | Parse reports, policies, and project records. Apply optical character recognition (OCR) to scanned pages and retain source versions, page references, and permissions. |
+| **Evidence retrieval** | Find relevant passages the user can access and return citations with the document date and location. |
+| **Report generation** | Assemble findings into executive briefs, tables, charts, or technical appendices for the intended audience. |
+| **Correspondence** | Draft memos, directives, and briefing notes using verified findings, approved policies, and company templates. Flag missing owners or deadlines for human review before distribution. |
+| **Monitoring** | Evaluate configured thresholds and anomaly rules, check data freshness, and route exceptions to the responsible stakeholders. |
+
+## Knowledge and memory
+
+Kathy builds a searchable knowledge base from approved sources. As documents change, the ingestion workflow updates the index and preserves the references needed to trace a finding back to its source.
+
+| Context | What Kathy retains | How it changes |
+| --- | --- | --- |
+| **Company knowledge base** | Reports, project documentation, policies, data dictionaries, and catalog metadata | Scheduled ingestion refreshes approved content and synchronizes access permissions. |
+| **Company memory** | Shared terminology, KPI definitions, fiscal calendars, and reporting rules | Business stewards review proposed changes and publish tested, versioned definitions. |
+| **User memory** | Preferred report format, level of detail, and working preferences | Users manage their preferences and retention within company policy. |
+| **Working memory and job history** | Request scope, selected filters, execution state, evidence, and report revisions | The harness saves progress and applies job access and retention rules. |
+
+For example, a lending analyst might explain that *active accounts exclude written-off loans*. Kathy can record that clarification as a proposed rule. Once the business steward approves it and the team checks its effect on existing reports, the rule becomes available across the relevant business unit.
+
+## Enterprise onboarding
+
+Install the harness and integrate enterprise identity once. For each business unit, configure the supported connectors, reporting rules, and permissions.
+
+1. **Connect** approved warehouses, BI systems, and document repositories.
+2. **Discover** available metrics, source relationships, reporting conventions, and data freshness.
+3. **Configure** the business profile with approved definitions, entity hierarchies, currencies, exchange-rate rules, and fiscal calendars.
+4. **Validate** known answers against trusted reports and test permissions with representative user roles.
+5. **Activate** the reporting workflows for authorized users, then reuse the configuration where it applies to additional teams.
+
+## Use cases
+
+### Banking, financial services, and insurance (BFSI)
+
+> What drove the rise in loans 30 or more days past due this quarter?
+
+Kathy compares quarter-end loan balances using the bank’s approved delinquency definition, calculates each product’s contribution to the change, and checks collections reports and project updates for relevant events.
+
+In an **illustrative** portfolio, the delinquency rate rises from 2.40% to 2.76%. Personal loans contribute 20 of the 36 basis points, credit cards contribute 10, and auto loans contribute 6. A project update records a collections delay. The next question is whether the affected regions also account for the rise in personal-loan arrears.
+
+- **Finance** receives a variance breakdown with the reporting period and exposure basis.
+- **Risk** receives the segments and regions to investigate, with links to relevant operational commentary.
+- **Data teams** can inspect the metric version, source snapshot, filters, and authorized query details.
+
+A follow-up request can turn those findings into a draft memo asking regional lending heads to investigate. An authorized owner reviews the draft before distribution.
+
+### Other industry applications
+
+| Industry | Business question | Evidence |
+| --- | --- | --- |
+| Retail and e-commerce | Which promotions contributed to lower margins? | Orders, returns, product costs, and promotion plans |
+| Manufacturing | Which plants account for rising scrap rates? | Production records, quality logs, and maintenance reports |
+| Logistics | Which carriers missed contractual delivery targets? | Shipment milestones, carrier agreements, and exception notes |
+| Telecom | Where are service incidents and customer churn rising together? | Network incidents, billing records, and support cases |
+| IT and shared services | Which queues account for higher costs and missed service targets? | Service desk events, staffing records, and cost allocations |
+
+## Governance and cost controls
+
+- **Access control** — Apply verified permissions to document retrieval, rows, columns, cached results, and report delivery. Recheck access when someone opens a report.
+- **Query safeguards** — Validate SQL against approved sources and enforce read-only connections, timeouts, and row limits.
+- **Traceability** — Link figures to metric versions and calculations. Cite supporting documents by date and section or page. Flag stale sources, conflicting definitions, and missing evidence.
+- **Cost optimization** — Route routine requests to approved queries where possible. Index changed documents incrementally and reuse results only when permissions, scope, versions, and freshness still match.
+- **Operational monitoring** — Limit retries, tool calls, and token usage. Track model and warehouse cost per verified report alongside accuracy and delivery time.
+
+## Roadmap
+
+| Phase | Planned scope | Evaluation |
+| --- | --- | --- |
+| **1. Lending analytics** | One lending unit, a curated warehouse, 8–12 approved KPIs, and background reporting for finance and technical users | Reconcile figures against a trusted report, test access boundaries, and measure preparation time. |
+| **2. Multi-source intelligence** | Document synchronization, cited evidence, governed memory, reusable reports, and correspondence drafts | Verify citations, access revocation, and the review process for shared definitions and drafts. |
+| **3. Enterprise expansion** | Additional business units and regions, scheduled reporting, exception monitoring, and cost controls | Measure onboarding effort, delivery reliability, and cost per verified report across domains. |
+
 ---
 
-## Project Roadmap
-
-Kathy is being developed incrementally, with an emphasis on validating its core analytical capabilities before expanding towards enterprise deployment.
-
-| Development Area | Objective |
-|---|---|
-| **Database Integration** | Establish configurable connectivity across enterprise database systems |
-| **Natural Language Understanding** | Improve interpretation of business-oriented analytical questions |
-| **SQL Intelligence** | Improve query generation, schema grounding, and SQL comprehension |
-| **Query Reliability** | Introduce stronger query validation, execution safeguards, and error handling |
-| **Conversational Analytics** | Support contextual follow-up questions and multi-step analysis |
-| **Analytical Presentation** | Explore structured summaries, comparisons, and data visualizations |
-| **Enterprise Readiness** | Introduce appropriate security, governance, access control, observability, and scalability mechanisms |
-
----
-
-## ⚙️ Setup & Usage
+## Setup and usage
 
 Follow these steps to clone, set up, and run Kathy locally.
 
@@ -260,30 +268,8 @@ To skip the confirmation prompt:
 
 ---
 
-## Author & Acknowledgements
+## Author and license
 
-**Kathy** is created and maintained by [Tanmoy Sen](https://github.com/tsen09).
+[Tanmoy Sen](https://github.com/tsen09) created and maintains Kathy. Contributions, bug reports, and feedback on enterprise reporting workflows are welcome.
 
-The project is an exploration of intelligent data analytics, natural-language interfaces, and the practical application of AI in enterprise decision-support workflows.
-
-If you find the project interesting, consider starring the repository, sharing your feedback, or contributing ideas and improvements.
-
-<p align="center">
-  Built with a vision for more accessible enterprise intelligence.
-  <br>
-  <a href="https://github.com/tsen09">GitHub: @tsen09</a>
-</p>
-
----
-
-## Open Source & License
-
-Kathy is an open-source project. Please refer to the repository's [LICENSE](./LICENSE) file for applicable licensing terms.
-
-Contributions, discussions, and ideas from the developer and data analytics communities are welcome.
-
-<p align="center">
-  <i>Ask questions. Explore data. Make informed decisions.</i>
-</p>
-
----
+Kathy is open source. See [LICENSE](./LICENSE) for the applicable terms.
