@@ -1,0 +1,168 @@
+# ============================================================================
+# Kathy Harness - Enterprise Business Intelligence Agent
+# ============================================================================
+
+[project]
+name = "kathy-harness"
+version = "0.1.0"
+description = "Agent orchestration, governed data access, evidence retrieval, and reporting for Kathy, an enterprise business intelligence agent."
+readme = "README.md"
+requires-python = ">=3.13"
+# Use the repository's SPDX license expression once confirmed.
+
+authors = [
+    { name = "Tanmoy Sen" },
+]
+
+keywords = [
+    "kathy",
+    "business-intelligence",
+    "enterprise-analytics",
+    "agent-orchestration",
+    "multi-agent-systems",
+    "natural-language-to-sql",
+    "retrieval-augmented-generation",
+    "langchain",
+    "langgraph",
+    "model-context-protocol",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Database",
+]
+
+# ----------------------------------------------------------------------------
+# Core runtime
+# ----------------------------------------------------------------------------
+
+dependencies = [
+    "langchain>=1.0,<2",
+    "langchain-core>=1.0,<2",
+    "langgraph>=1.0,<2",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/tsen09/intelligent-data-analytics-assistant"
+Repository = "https://github.com/tsen09/intelligent-data-analytics-assistant"
+Issues = "https://github.com/tsen09/intelligent-data-analytics-assistant/issues"
+
+# ----------------------------------------------------------------------------
+# Optional integrations
+# Install only the providers and capabilities required by the deployment.
+# ----------------------------------------------------------------------------
+
+[project.optional-dependencies]
+openai = [
+    "langchain-openai>=1.0,<2",
+]
+mcp = [
+    "langchain-mcp-adapters>=0.1",
+    "mcp>=1.9,<2",
+]
+
+# SQL construction and parsing are independent of the database driver.
+sql = [
+    "sqlalchemy[asyncio]>=2.0,<3",
+    "sqlglot>=26",
+]
+postgres = [
+    "psycopg[binary,pool]>=3.2,<4",
+    "langgraph-checkpoint-postgres>=3.0,<4",
+]
+analytics = [
+    "pandas>=2.2.3,<4",
+    "numpy>=2.1,<3",
+]
+documents = [
+    "pypdf>=5",
+    "python-docx>=1.1,<2",
+    "openpyxl>=3.1,<4",
+]
+# Requires a separately installed Tesseract executable and language data.
+ocr = [
+    "pillow>=11",
+    "pytesseract>=0.3.13",
+    "pypdfium2>=4.30",
+]
+reporting = [
+    "jinja2>=3.1,<4",
+    "matplotlib>=3.10,<4",
+    "reportlab>=4.2,<5",
+    "xlsxwriter>=3.2,<4",
+]
+
+# ----------------------------------------------------------------------------
+# Development and testing
+# ----------------------------------------------------------------------------
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=1.0",
+    "pytest-cov>=6",
+    "ruff>=0.11",
+    "pyright>=1.1.400",
+]
+
+# ----------------------------------------------------------------------------
+# Build configuration
+# The distribution is kathy-harness. Its Python modules share the kathy namespace.
+# ----------------------------------------------------------------------------
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "kathy"
+module-root = "src"
+namespace = true
+
+# ----------------------------------------------------------------------------
+# Test configuration
+# ----------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: isolated component tests",
+    "integration: tests involving multiple components or services",
+    "smoke: end-to-end checks of essential workflows",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/kathy"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+# ----------------------------------------------------------------------------
+# Code quality
+# ----------------------------------------------------------------------------
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+include = ["src", "tests"]
+extraPaths = ["src"]
