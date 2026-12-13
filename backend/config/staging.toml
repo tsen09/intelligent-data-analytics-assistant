@@ -1,0 +1,12 @@
+# Kathy | Staging
+# Use production routing with separate credentials and isolated data.
+# Set KATHY_DATABASE__HOST, KATHY_DATABASE__USERNAME and KATHY_DATABASE__PASSWORD.
+[application]
+host = "0.0.0.0"
+
+[database]
+name = "kathy_staging"
+pool_size = 3
+max_overflow = 2
+
+# Inherit agent assignments from base.toml to verify changes before release.

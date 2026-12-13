@@ -1,22 +1,39 @@
-# ============================================================================
-# Kathy - Testing Environment Configuration
-# ============================================================================
-
-[app]
-module = "app.main:app"
-name = "Kathy"
-debug = true
-host = "127.0.0.1"
-port = 8001
-
+# Kathy | Automated tests
+# Require a local fake model adapter. Reject remote profiles in this environment.
 [database]
-driver = "postgresql"
 host = "localhost"
-port = 5432
-name = "kathy-test"
-pool_size = 5
-max_overflow = 10
+name = "kathy_test"
+pool_size = 1
+max_overflow = 0
 
-[python]
-unbuffered = 1
-dont_write_bytecode = 1
+[logging]
+level = "WARNING"
+
+[llm]
+allow_remote = false
+timeout_seconds = 5
+max_retries = 0
+
+[llm.providers.mock]
+# In-process test double, no endpoint or credentials.
+
+[llm.profiles.fixture]
+provider = "mock"
+model = "scripted"
+max_output_tokens = 1024
+
+[agents.kathy_lead]
+model_profile = "fixture"
+streaming_enabled = false
+
+[agents.text_to_sql_agent]
+model_profile = "fixture"
+
+[agents.conversation_agent]
+model_profile = "fixture"
+streaming_enabled = false
+
+[text_to_sql]
+query_timeout_seconds = 5
+max_result_rows = 10
+max_correction_attempts = 1
