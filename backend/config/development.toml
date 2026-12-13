@@ -1,22 +1,23 @@
-# ============================================================================
-# Kathy - Development Environment Configuration
-# ============================================================================
-
-[app]
-module = "app.main:app"
-name = "Kathy"
+# Kathy | Local development
+# Both enabled agents share one OpenRouter key for local development.
+[application]
 debug = true
-host = "127.0.0.1"
-port = 8000
+reload = true
 
 [database]
-driver = "postgresql"
 host = "localhost"
-port = 5432
-name = "kathy-dev"
-pool_size = 5
-max_overflow = 10
+name = "kathy_dev"
 
-[python]
-unbuffered = 1
-dont_write_bytecode = 1
+[logging]
+level = "DEBUG"
+format = "development"
+file_enabled = true
+
+[agents.kathy_lead]
+model_profile = "router_mini"
+
+[agents.text_to_sql_agent]
+model_profile = "router_mini"
+
+[text_to_sql]
+max_result_rows = 100

@@ -1,0 +1,108 @@
+# ============================================================================
+# Kathy | Shared defaults
+# ============================================================================
+# Recursively merge the selected ENV file over this file. Apply environment
+# overrides last. Treat every profile name as a stable reference.
+
+[application]
+name = "Kathy"
+host = "127.0.0.1"
+port = 8000
+debug = false
+reload = false
+
+# Kathy's internal PostgreSQL database. Supply host in deployed environments.
+# Supply username and password separately. Analytics sources have separate access.
+[database]
+driver = "postgresql+asyncpg"
+port = 5432
+pool_size = 5
+max_overflow = 5
+pool_timeout = 30
+pool_recycle = 1800
+pool_pre_ping = true
+echo = false
+
+[logging]
+level = "INFO"
+format = "json"
+console_enabled = true
+file_enabled = false
+directory = "logs"
+rotation = "midnight"
+retention_days = 14
+compression = true
+redact_sensitive_data = true
+log_prompts = false
+log_completions = false
+log_query_results = false
+
+# ============================================================================
+# LLM providers and model profiles
+# ============================================================================
+# Resolve credentials only for providers referenced by enabled agents.
+# Use the native provider integration unless a base URL is specified.
+[llm]
+allow_remote = true
+timeout_seconds = 60
+max_retries = 2
+
+[llm.providers.openai]
+api_key_env = "OPENAI_API_KEY"
+
+[llm.providers.anthropic]
+api_key_env = "ANTHROPIC_API_KEY"
+
+[llm.providers.openrouter]
+api_key_env = "OPENROUTER_API_KEY"
+base_url = "https://openrouter.ai/api/v1"
+
+# The model factory translates max_output_tokens to the SDK's parameter.
+# Omit sampling parameters unless the chosen model supports them.
+[llm.profiles.openai_mini]
+provider = "openai"
+model = "gpt-5-mini"
+max_output_tokens = 8192
+
+[llm.profiles.anthropic_sonnet]
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+max_output_tokens = 8192
+
+[llm.profiles.router_mini]
+provider = "openrouter"
+model = "openai/gpt-5-mini"
+max_output_tokens = 8192
+
+# ============================================================================
+# Agent assignments
+# ============================================================================
+# Switch the whole profile to keep provider, model and credentials together.
+[agents.kathy_lead]
+enabled = true
+model_profile = "anthropic_sonnet"
+streaming_enabled = true
+max_tool_calls = 10
+execution_timeout_seconds = 180
+
+[agents.text_to_sql_agent]
+enabled = true
+model_profile = "openai_mini"
+streaming_enabled = false
+max_tool_calls = 8
+execution_timeout_seconds = 120
+
+[agents.conversation_agent]
+enabled = false
+model_profile = "router_mini"
+streaming_enabled = true
+max_tool_calls = 3
+execution_timeout_seconds = 90
+
+# Enforce these limits in the SQL executor and use read-only source credentials.
+[text_to_sql]
+read_only = true
+sql_validation_enabled = true
+query_timeout_seconds = 30
+max_result_rows = 500
+max_correction_attempts = 2

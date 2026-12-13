@@ -1,0 +1,111 @@
+# ============================================================================
+# Kathy Shared Module
+# ============================================================================
+
+[build-system]
+requires = [
+    "setuptools>=77",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+
+# ============================================================================
+# Project Metadata
+# ============================================================================
+
+[project]
+name = "kathy-shared"
+version = "0.1.0"
+description = "Shared infrastructure, utilities, and foundational components for Kathy, an intelligent business intelligence and data analytics agent."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+
+authors = [
+    { name = "Tanmoy Sen", email = "sentanmoy09@gmail.com" },
+]
+
+keywords = [
+    "kathy",
+    "business-intelligence",
+    "data-analytics",
+    "artificial-intelligence",
+    "shared",
+    "core",
+    "utilities",
+    "configuration",
+    "settings",
+    "logging",
+    "structured-logging",
+    "database",
+    "database-connectivity",
+    "validation",
+    "exceptions",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Database",
+    "Topic :: System :: Logging",
+]
+
+
+# ============================================================================
+# Runtime Dependencies
+# ============================================================================
+
+dependencies = [
+    # Configuration
+    "python-dotenv>=1.0.0",
+
+    # Logging
+    "structlog>=25.0.0",
+
+    # Database
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg>=0.30.0",
+    "psycopg[binary]>=3.2.0",
+
+    # Validation and Settings
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+]
+
+
+# ============================================================================
+# Optional Dependencies
+# ============================================================================
+
+[project.optional-dependencies]
+
+dev = [
+    # Testing
+    "pytest>=8.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=5.0",
+
+    # Code Quality
+    "ruff>=0.10.0",
+    "mypy>=1.13.0",
+]
+
+
+# ============================================================================
+# Package Discovery
+# ============================================================================
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = [
+    "kathy.shared",
+    "kathy.shared.*",
+]
+namespaces = true

@@ -14,9 +14,9 @@ set -Eeuo pipefail
 PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 SCRIPTS_DIR="$PROJECT_ROOT/scripts"
-CONFIG_DIR="$PROJECT_ROOT/backend/config"
+export KATHY_CONFIG_DIR="${KATHY_CONFIG_DIR:-$PROJECT_ROOT/backend/config}"
 
-ENV_FILE="$PROJECT_ROOT/.env"
+export KATHY_ENV_FILE="${KATHY_ENV_FILE:-$PROJECT_ROOT/.env}"
 SETUP_SCRIPT="$SCRIPTS_DIR/setup.sh"
 
 VENV_DIR="$PROJECT_ROOT/backend/.venv"
@@ -33,14 +33,23 @@ source "$SCRIPTS_DIR/lib/common.sh"
 # ============================================================================
 
 is_setup_complete() {
-    [[ -x "$VENV_PYTHON" ]] &&
-        "$VENV_PYTHON" -c "import uvicorn" &>/dev/null
+    [[ -x "$VENV_PYTHON" ]] || return 1
+    "$VENV_PYTHON" - >/dev/null 2>&1 <<'PYTHON'
+import sys
+from importlib.metadata import version
+from importlib.util import find_spec
+
+for name in ("kathy-shared", "kathy-harness"):
+    version(name)
+if sys.version_info < (3, 13) or not all(find_spec(m) for m in ("dotenv", "uvicorn", "kathy.shared.config")):
+    sys.exit(1)
+PYTHON
 }
 
 confirm_setup() {
 
     printf '\n'
-    printf '%bSETUP REQUIRED%b\n' "$YELLOW" "$RESET"
+    printf '%bSETUP REQUIRED%b\n' "${YELLOW:-}" "${RESET:-}"
     printf '  Kathy has not been set up yet.\n'
     printf '  You need to configure the project environment before launching it.\n\n'
 
@@ -93,159 +102,88 @@ ensure_setup() {
 }
 
 # ============================================================================
-# Configuration Loading
+# Application startup
 # ============================================================================
 
-load_toml_exports() {
-    local toml_file="$1"
+print_banner
+ensure_setup
 
-    "$VENV_PYTHON" - "$toml_file" <<'PY'
-import shlex
+# Resolve explicit relative paths from the caller's directory before changing it.
+[[ "$KATHY_CONFIG_DIR" == /* ]] || export KATHY_CONFIG_DIR="$PWD/$KATHY_CONFIG_DIR"
+[[ "$KATHY_ENV_FILE" == /* ]] || export KATHY_ENV_FILE="$PWD/$KATHY_ENV_FILE"
+cd "$PROJECT_ROOT/backend"
+
+# Replace the shell and then re-exec Python as a normal Uvicorn CLI process.
+# This keeps reload workers independent of stdin and preserves signal delivery.
+exec "$VENV_PYTHON" - <<'PY'
+import os
 import sys
 import tomllib
+from pathlib import Path
 
-with open(sys.argv[1], "rb") as f:
-    data = tomllib.load(f)
+from dotenv import load_dotenv
 
-app = data.get("app", {})
-db = data.get("database", {})
-py = data.get("python", {})
+env = os.environ
+dotenv = Path(env["KATHY_ENV_FILE"])
+if dotenv.is_file():
+    load_dotenv(dotenv, override=False, interpolate=False)
+elif dotenv != Path.cwd().parent / ".env":
+    sys.exit(f"Missing KATHY_ENV_FILE at {dotenv}")
 
-exports = {
-    "KATHY_APP_MODULE": app.get("module"),
-    "APP_NAME": app.get("name"),
-    "APP_DEBUG": str(app["debug"]).lower() if "debug" in app else None,
-    "KATHY_HOST": app.get("host"),
-    "KATHY_PORT": app.get("port"),
-    "DB_DRIVER": db.get("driver"),
-    "DB_HOST": db.get("host"),
-    "DB_PORT": db.get("port"),
-    "DB_NAME": db.get("name"),
-    "DB_POOL_SIZE": db.get("pool_size"),
-    "DB_MAX_OVERFLOW": db.get("max_overflow"),
-    "PYTHONUNBUFFERED": py.get("unbuffered"),
-    "PYTHONDONTWRITEBYTECODE": py.get("dont_write_bytecode"),
-}
+stage = env.get("ENV")
+if stage not in {"development", "testing", "staging", "production"}:
+    sys.exit("Set ENV to development, testing, staging or production.")
 
-for key, val in exports.items():
-    if val is not None:
-        print(f"export {key}={shlex.quote(str(val))}")
+directory = Path(env["KATHY_CONFIG_DIR"])
+files = [directory / "base.toml", directory / f"{stage}.toml"]
+for path in files:
+    if not path.is_file():
+        sys.exit(f"Missing Kathy configuration file at {path}")
+
+def bootstrap_options():
+    """Read only server options until kathy.shared.config exposes get_settings."""
+    options = {}
+    for path in files:
+        try:
+            with path.open("rb") as stream:
+                section = tomllib.load(stream).get("application", {})
+        except (OSError, ValueError):
+            sys.exit(f"Cannot read valid TOML from {path}")
+        if not isinstance(section, dict):
+            sys.exit(f"Expected [application] in {path}")
+        options.update(section)
+
+    def option(key):
+        return env.get(f"KATHY_APPLICATION__{key.upper()}", options.get(key))
+
+    host, port, reload = option("host"), option("port"), option("reload")
+    if isinstance(port, str) and port.isdecimal():
+        port = int(port)
+    if isinstance(reload, str):
+        reload = {"true": True, "false": False, "1": True, "0": False}.get(reload.lower())
+    return host, port, reload
+
+from kathy.shared import config
+
+if hasattr(config, "get_settings"):
+    app = config.get_settings().application
+    host, port, reload = app.host, app.port, app.reload
+else:
+    host, port, reload = bootstrap_options()
+
+if not isinstance(host, str) or not host.strip():
+    sys.exit("Invalid application.host")
+if type(port) is not int or not 1 <= port <= 65535:
+    sys.exit("Invalid application.port (expected 1–65535)")
+if type(reload) is not bool:
+    sys.exit("Invalid application.reload (expected true or false)")
+
+module = env.get("KATHY_APP_MODULE")
+if not module:
+    module = "app.main:app" if Path("app/main.py").is_file() else "src.main:app"
+args = [sys.executable, "-m", "uvicorn", module, "--host", host, "--port", str(port)]
+if reload:
+    args.append("--reload")
+print(f"Starting Kathy | {stage} | {module} | {host}:{port} | reload={reload}", flush=True)
+os.execv(sys.executable, args)
 PY
-}
-
-load_configuration() {
-
-    # ------------------------------------------------------------------------
-    # Load Base Environment Variables (.env)
-    # ------------------------------------------------------------------------
-
-    if [[ ! -f "$ENV_FILE" ]]; then
-        log_error ".env file not found: $ENV_FILE"
-        log_info "Create one using .env.example in the project root."
-        exit 1
-    fi
-
-    set -a
-    # shellcheck disable=SC1090
-    source "$ENV_FILE"
-    set +a
-
-    # ------------------------------------------------------------------------
-    # Validate Environment
-    # ------------------------------------------------------------------------
-
-    if [[ -z "${ENV:-}" ]]; then
-        log_error "ENV is not defined in .env."
-        exit 1
-    fi
-
-    case "$ENV" in
-        development|testing|production)
-            SETTINGS_FILE="$CONFIG_DIR/${ENV}.toml"
-            ;;
-        *)
-            log_error "Invalid environment: $ENV"
-            log_error "Allowed environments: development, testing, production"
-            exit 1
-            ;;
-    esac
-
-    # ------------------------------------------------------------------------
-    # Load Environment-Specific TOML Settings
-    # ------------------------------------------------------------------------
-
-    if [[ ! -f "$SETTINGS_FILE" ]]; then
-        log_error "Configuration file not found: $SETTINGS_FILE"
-        exit 1
-    fi
-
-    local toml_exports
-    toml_exports="$(load_toml_exports "$SETTINGS_FILE")"
-    eval "$toml_exports"
-
-    # ------------------------------------------------------------------------
-    # Application Defaults
-    # ------------------------------------------------------------------------
-
-    APP_MODULE="${KATHY_APP_MODULE:-src.main:app}"
-    HOST="${KATHY_HOST:-127.0.0.1}"
-    PORT="${KATHY_PORT:-8000}"
-}
-
-# ============================================================================
-# Application Startup
-# ============================================================================
-
-start_kathy() {
-
-    local uvicorn_args=(
-        "$APP_MODULE"
-        --host "$HOST"
-        --port "$PORT"
-    )
-
-    if [[ "$ENV" == "development" || "${APP_DEBUG:-false}" == "true" ]]; then
-        uvicorn_args+=(--reload)
-    fi
-
-    printf '\n'
-    log_info "Launching Kathy..."
-
-    printf '\n'
-    printf '%bAPPLICATION CONFIGURATION%b\n' "$BOLD" "$RESET"
-    printf '  Application : %s\n' "${APP_NAME:-Kathy}"
-    printf '  Environment : %s\n' "$ENV"
-    printf '  Debug Mode  : %s\n' "${APP_DEBUG:-false}"
-    printf '  Host        : %s\n' "$HOST"
-    printf '  Port        : %s\n' "$PORT"
-    printf '  Entry point : %s\n\n' "$APP_MODULE"
-
-    cd "$PROJECT_ROOT/backend"
-
-    exec uv run \
-        --project "$PROJECT_ROOT/backend" \
-        --no-sync \
-        python -m uvicorn "${uvicorn_args[@]}"
-}
-
-# ============================================================================
-# Main
-# ============================================================================
-
-main() {
-
-    print_banner
-
-    if ! command -v uv &>/dev/null; then
-        log_error "uv is not installed or not available in PATH."
-        exit 1
-    fi
-
-    ensure_setup
-
-    load_configuration
-
-    start_kathy
-}
-
-main "$@"
