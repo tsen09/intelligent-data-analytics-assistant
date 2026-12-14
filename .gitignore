@@ -221,3 +221,4 @@ __marimo__/
 
 # PyCharm project files
 .idea/
+/backend/tests/quick_tests/

@@ -2,7 +2,7 @@
 
 from .enums import Environment, LogLevel
 from .loader import ConfigurationError
-from .schemas import (
+from kathy.shared.config.schemas import (
     AgentSettings,
     ApplicationSettings,
     DatabaseSettings,
