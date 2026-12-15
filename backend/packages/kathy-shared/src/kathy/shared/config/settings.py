@@ -9,11 +9,12 @@ from pydantic import PrivateAttr, SecretStr, ValidationError, model_validator
 
 from .enums import Environment
 from .loader import ConfigurationError, read_sources
-from .schemas import (
+from kathy.shared.config.schemas import (
     AgentSettings,
     ApplicationSettings,
     ConfigModel,
     DatabaseSettings,
+    ClientDatabaseSettings,
     LLMSettings,
     LoggingSettings,
     ModelProfile,
@@ -28,6 +29,7 @@ class Settings(ConfigModel):
     environment: Environment
     application: ApplicationSettings
     database: DatabaseSettings
+    client_database: ClientDatabaseSettings
     logging: LoggingSettings
     llm: LLMSettings
     agents: dict[Name, AgentSettings]
