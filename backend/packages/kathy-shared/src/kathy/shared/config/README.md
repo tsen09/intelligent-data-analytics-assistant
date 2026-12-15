@@ -316,4 +316,4 @@ except ConfigurationError as error:
     raise SystemExit(str(error)) from None
 ```
 
-For implementation details, see [public exports](__init__.py), [enums](enums.py), [section schemas](schemas/schemas.py), [source loading](loader.py) and [settings validation and caching](settings.py).
+For implementation details, see [public exports](__init__.py), [enums](enums.py), [section schemas](schemas/base.py), [source loading](loader.py) and [settings validation and caching](settings.py).

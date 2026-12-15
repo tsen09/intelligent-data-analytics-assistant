@@ -1,4 +1,4 @@
-from .schemas import (
+from .base import (
     AgentSettings,
     ApplicationSettings,
     LLMSettings,

@@ -3,10 +3,10 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, StringConstraints, field_validator, model_validator
 
-from .schemas import ConfigModel
+from .base import ConfigModel
 from ..enums import LogLevel
 
-# ConfigModel is already defined above this class in schemas.py.
+# ConfigModel is already defined above this class in base.py.
 
 ConsoleFormat = Literal["auto", "console", "json"]
 RotationWhen = Literal[

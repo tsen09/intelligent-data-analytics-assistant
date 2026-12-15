@@ -8,8 +8,8 @@ from pydantic import (
     field_validator,
 )
 
-from .schemas import ConfigModel
-from .schemas import Text, Port
+from .base import ConfigModel
+from .base import Text, Port
 
 Driver = Annotated[
     Text,
